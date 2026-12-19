@@ -111,6 +111,54 @@ section{
   padding: 5px 5px 5px 5px;
 }
 
+.skill-badges {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.more {
+  border: none;
+  background: none;
+  padding: 0.25rem;
+  color:var(--maincolour1);
+  cursor: pointer;
+}
+
+.more:hover { text-decoration: none; }
+
+.more:focus-visible {
+  outline: 3px solid var(--maincolour1);
+  outline-offset: 2px;
+}
+
+.skill-bubble {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, calc(-100% - 10px));
+  background:var(--maincolour1);
+  color:var(--maincolour2);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  font-weight: bold;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.skill-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color:var(--maincolour1);
+}
+
+.skill-bubble[hidden] { display: none; }
+
 #about{background-image:var(--skybg);
   background-size: cover;
   background-repeat: no-repeat;
@@ -255,7 +303,7 @@ h2 {text-align:center;}
   font-weight: 500;
 }
 
-.caption > h5 {
+.caption>h5 {
   overflow: hidden;
   min-height: 0;
   margin: 0;
@@ -294,8 +342,56 @@ h2 {text-align:center;}
   justify-self: end;
 }
 
-.fa-envelope{
-  background-color: var(--maincolour2);
-  color:var(--maincolour1);
+.form-button {
   justify-self: start;
+  background-color: var(--maincolour2);
+  color: var(--maincolour1);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.form {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  right: 15px;
+  border: 3px solid var(--maincolour1);
+  border-radius: 12px;
+  box-shadow: 0px 5px 12px;
+  z-index: 9;
+}
+
+.form-container {
+  max-width: 300px;
+  padding: 10px;
+  background-color: var(--maincolour2);
+  border-radius: 12px;
+}
+
+.form-container input[type=text], .form-container input[type=email] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  background: var(--maincolour2);
+  box-sizing: border-box;
+}
+
+.form-container input[type=text]:focus, .form-container input[type=email]:focus {
+  outline: solid var(--maincolour1);
+}
+
+.form-container .btn {
+  background-color:var(--sectioncolour2);
+  color:var(--maincolour1);
+  padding: 16px 20px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom:10px;
+  opacity: 0.8;
+}
+
+.form-container .btn:hover, .form-button:hover {
+  opacity: 1;
 }
