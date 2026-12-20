@@ -3,58 +3,57 @@
   <head>
     <meta charset="UTF-8" name="viewport">
     <title>Richeal Web CV</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="styles.css"> <!--main stylesheet-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> <!--stylesheet for app icons-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=New+Tegomin&display=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=New+Tegomin&display=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&display=swap" rel="stylesheet"> <!--multiple links for google fonts-->
   </head>
   <body>
   <header>
-    <nav>
-      <!--hello-->
-      <div class="logo">
-
-      </div>
-      <ul>
+    <nav> <!--nav used instead of div so screen readers can easily identify the navigation bar-->
+      <div class="logo"></div> <!--Used the empty div to input the image in CSS so that the image could be changed when the website is switched to dark mode-->
+      <ul> <!--ul used because all items are at the same level-->
         <li><a href="#education">Education</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#beyond">Beyond</a></li>
         <li><a href="#contacts">Contact Me</a></li>
       </ul>
       <div class="toggle">
-        <input type="checkbox" id="mode-toggle" name="mode-toggle"/>
-      </div>
-      <a href="path_to_file" download="richeal_resume.pdf" class="button">Resume</a>
+        <input type="checkbox" id="mode-toggle"/>
+      </div> <!--used div to add graphic and animation in CSS to make the checkbox look like a toggle-->
+      <a href="path_to_file" download="richeal_resume.pdf" class="button">Resume</a> 
     </nav>
   </header>
   <main>
-    <section id="about">
+    <!--<section> used wherever there was a distinct thematic set of content with its own heading-->
+    <section id="about"> <!--the opening section of the CV consists of name and a professional summary-->
       <img 
           src="images/richeal1.png"
           alt="Photo of Richeal"
         >
-      <h1>Richeal Monteiro</h1>
+      <h1>Richeal Monteiro</h1> <!--h1 is only once used in the entire webpage here to signify the main title which is the name-->
       <p>A hardworking and detailed oriented MSc student with a strong work ethic. 
         Demonstrated excellent communication skills and ability to effectively work in a team from experience working as a specialist educational needs teaching assistant. 
         Experienced in administrative and managerial work.</p>
     </section>
     <section id="education">
-      <h2>EDUCATION</h2>
-      <ul class="carousel">
+      <h2>EDUCATION</h2> <!--all section headings are in h2-->
+      <ul class="carousel"> <!--used ul since all list items are at the same level-->
         <li>
-          <h3>MSc Computer Science</h3>
-          <h4>University of Law, Leeds, West Yorkshire, UK</h4>
-          <h5><time datetime="2026-02">Feb 2026</time> – <time datetime="2027-02">Feb 2027</time></h5>
+          <h3>MSc Computer Science</h3> <!--h4 was used to act as a heading for each educational qualification-->
+          <!--subsequent lines are also kept semantically as headings to signify their importance and distinguish them from the information under the different qualifications-->
+          <h4>University of Law, Leeds, Yorkshire, UK</h4>
+          <h5><time datetime="2026-02">Feb 2026</time> – <time datetime="2027-02">Feb 2027</time></h5> <!--time datetime used to allow the date to be machine readable as well-->
           <p></p>
           <p><em>Badges Earned:</em></p>
-          <div class="skill-badges">
-            <button type="button" class="badge" data-skill="HTML">🌐</button>
+          <div class="skill-badges"> <!--used div here since there is no equivalent sematic word in html and so that its easier to manipulate as a whole box in CSS and JS-->
+            <button type="button" class="badge" data-skill="HTML">🌐</button> <!--data-{variable_name} is used to store information about an element for JS to access--> <!--ref https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset-->
             <button type="button" class="badge" data-skill="CSS">🎨</button>
             <button type="button" class="badge" data-skill="JavaScript">⚡</button>
             <button type="button" class="badge" data-skill="Python">🐍</button>
             
-            <button type="button" class="badge extra" data-skill="Machine Learning">🐍</button>
+            <button type="button" class="badge extra" data-skill="Machine Learning">🐍</button> <!--added this button to avoid clutter and overcrowding within the box since all of the bages being presented were going outside the box-->
             <button type="button" class="badge extra" data-skill="SQL">🐍</button>
             <button type="button" class="badge extra" data-skill="Software Development">🐍</button>
             <button type="button" class="badge extra" data-skill="Neural Networks">🐍</button>
@@ -64,12 +63,13 @@
             <button type="button" class="badge extra" data-skill="Independent research">⚡</button>
 
             <button type="button" class="more"></button>
-            <div class="skill-bubble" hidden></div>
+            <div class="skill-bubble" hidden></div> <!--similar to the logo above, the empty div is used to make a speech bubble in CSS which contains the skill that is hidden until it is clicked
+            only one div is made so that it can be used for all skills in this set instead of making a bubble for each skill-->
           </div>
         </li>
         <li>
           <h3>PGDip Mathematics</h3>
-          <h4>University of Leeds, Leeds, West Yorkshire, UK</h4>
+          <h4>University of Leeds, Leeds, Yorkshire, UK</h4>
           <h5><time datetime="2024-09">Sept 2024</time> – <time datetime="2025-09">Sept 2025</time></h5>
           <p>I was awarded the Masters Excellence Scholarship by the University.</p>
           <p><em>Badges Earned:</em></p>
@@ -131,7 +131,7 @@
     </section>
     <section id="experience">
       <h2>WORK EXPERIENCE</h2>
-      <ul class="box-holder">
+      <ul class="box-holder"> 
       <li>
         <h3>Teaching Assistant</h3>
         <h4>Career Teachers UK</h4>
@@ -201,7 +201,7 @@
           src="images/richeal1.png"
           alt="Richeal written in a cursive font"
         >
-        <div class="caption">
+        <div class="caption"> 
         <h4>Volunteer for Explore International</h4> 
         <h5>Transformation Leeds</h5>
         <h6><time datetime="2025-10">Oct 2025</time> - <time datetime="2025-12">Dec 2025</time></h6>

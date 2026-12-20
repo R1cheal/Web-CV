@@ -194,7 +194,8 @@ font-family: "Homemade Apple", cursive;
 font-size: 5vw;}
 
 #about>p{align-self: start;
-margin:10px;}
+margin:10px;
+font-size:large;}
 
 #about img{grid-row:1/span 2;
   justify-self: end;
@@ -235,6 +236,7 @@ margin-bottom: 0px;}
   padding: 10px;
   flex: 0 0 30%;
   scroll-snap-align: center;
+  box-shadow: 5px 5px 5px;
 }
 
 #experience{
@@ -264,6 +266,7 @@ margin-bottom: 0px;}
   padding: 10px;
   margin: 15px 15px;
   display: inline-block;
+  box-shadow: 3px 3px 5px;
 }
 
 #beyond{background-color:var(--sectioncolour4);}
@@ -289,6 +292,7 @@ margin-bottom: 0px;}
   width: 100%;  
   box-sizing: border-box;
   break-inside: avoid;
+  box-shadow: 3px 3px 5px;
 }
 
 .pin-holder img {
