@@ -11,6 +11,7 @@ header { display: contents; }
   --plaidbg:url(images/green-bg.jpeg);
   --sectioncolour4:#DCB3B4;
   --extra:#6E0808;
+  --logo:url(images/darklogo.png);
 }
 
 :has(#mode-toggle:checked){
@@ -24,6 +25,7 @@ header { display: contents; }
   --plaidbg:url(images/dark-green-bg.jpeg);
   --sectioncolour4:#783C41;
   --extra:#e6c0c0;
+  --logo:url(images/lightlogo.png);
 }
 
 body {
@@ -44,7 +46,18 @@ nav {
   box-shadow: 0px 5px 20px;
 }
 
-.logo, nav>ul{flex:1;}
+nav > ul {
+  flex: 1;
+  justify-content: center;
+}
+
+.logo {
+  flex: 0 0 auto;  
+  width: 50px;          
+  height: 50px;
+  margin: 0;             
+  background: var(--logo) no-repeat left center / contain;
+}
 
 nav ul {
   display: flex;         
@@ -311,7 +324,7 @@ margin-bottom: 0px;}
   font-size: 1rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .caption>h5 {
