@@ -39,7 +39,7 @@
     </section>
     <section id="education">
       <h2>EDUCATION</h2> <!--all section headings are in h2-->
-      <ul class="carousel"> <!--used ul since all list items are at the same level-->
+      <ul class="carousel"> <!--used ul since all list items are at the same level. used carousel to keep older education items out of sight unless reader wants to see it-->
         <li>
           <h3>MSc Computer Science</h3> <!--h4 was used to act as a heading for each educational qualification-->
           <!--subsequent lines are also kept semantically as headings to signify their importance and distinguish them from the information under the different qualifications-->
@@ -63,7 +63,7 @@
             <button type="button" class="badge extra" data-skill="Independent research">⚡</button>
 
             <button type="button" class="more"></button>
-            <div class="skill-bubble" hidden></div> <!--similar to the logo above, the empty div is used to make a speech bubble in CSS which contains the skill that is hidden until it is clicked
+            <div class="skill-bubble" hidden></div> <!--similar to the logo above, the empty div is used to make a speech bubble in CSS which contains the skill that is hidden until it is clicked.
             only one div is made so that it can be used for all skills in this set instead of making a bubble for each skill-->
           </div>
         </li>
@@ -131,9 +131,9 @@
     </section>
     <section id="experience">
       <h2>WORK EXPERIENCE</h2>
-      <ul class="box-holder"> 
+      <ul class="box-holder"> <!--used ul since all list items are at equal level. the boxes are all visible to pad the work experience-->
       <li>
-        <h3>Teaching Assistant</h3>
+        <h3>Teaching Assistant</h3> <!--used the same heading heirarchy as above-->
         <h4>Career Teachers UK</h4>
         <h5><time datetime="2025-11">Nov 2025</time> - Present</h5>
         <p>I mostly worked in West Oaks SEN Specialist School and College, Woodhouse, Leeds where I helped teach academic concepts to various children of all ages with different needs and learning disabilities. 
@@ -153,7 +153,7 @@
         <h4>FindTutors UK</h4>
         <h5><time datetime="2025-10">Oct 2025</time> - <time datetime="2025-11">Nov 2025</time></h5>
         <p>I developed a plan to teach Math concepts to an Economics undergraduate student remotely.
-          I researched extra parallel topics and examples to aid with learning and designed additional practice questions and assessment toold to track the student's progress before their examinations.</p>
+          I researched extra parallel topics and examples to aid with learning and designed additional practice questions and assessment tools to track the student's progress before their examinations.</p>
         <div class="skill-badges">
             <button type="button" class="badge" data-skill="Teaching">🌐</button>
             <button type="button" class="badge" data-skill="Microeconomics concepts">🎨</button>
@@ -201,7 +201,7 @@
           src="images/richeal1.png"
           alt="Richeal written in a cursive font"
         >
-        <div class="caption"> 
+        <div class="caption"> <!--separated this information into a div so it could be added as y-axis transitions in CSS and JS-->
         <h4>Volunteer for Explore International</h4> 
         <h5>Transformation Leeds</h5>
         <h6><time datetime="2025-10">Oct 2025</time> - <time datetime="2025-12">Dec 2025</time></h6>
@@ -353,9 +353,9 @@
       </ul>
     </section>
     <section id="contacts">
-      <h2><span class="button">Contacts</span></h2>
-      <a href="https://www.linkedin.com/in/richeal-monteiro-03526024a/" target="_blank" class="fa fa-linkedin"></a>
-      <a class="form-button fa fa-envelope" onclick="openForm()"></a>
+      <h2><span class="button">Contacts</span></h2> <!--used class button so as to have the same stylistic choices as the resume button in the nav bar-->
+      <a href="https://www.linkedin.com/in/richeal-monteiro-03526024a/" target="_blank" class="fa fa-linkedin"></a> <!--used target blank to open in new tab-->
+      <a class="form-button fa fa-envelope" onclick="openForm()"></a><!--replaced the email button to open a contact form instead of opening the email website with my email id for security reasons-->
       <div class="form" id="contactForm">
         <form action="/action_page.php" class="form-container">
           <h3>Contact Form</h3>
@@ -367,10 +367,11 @@
           <input type="text" id="name" placeholder="Enter Message" name="message" required>
           <button type="submit" class="btn">Send</button>
           <button type="button" class="btn" onclick="closeForm()">Close</button>
+          <label> <!--labels are connected to inputs via for/id so screen readers read it out. type="email" gives built-in validation and the right mobile keyboard.-->
         </form>
       </div>
     </section>
-    <script src="script.js"></script>
+    <script src="script.js"></script> <!--added at the end so that JS loads after the whole page has already loaded-->
     </main>
   </body>
 </html>
