@@ -224,6 +224,8 @@ margin-bottom: 0px;}
   position:relative;
   scroll-behavior: smooth;
   scrollbar-width: none;
+  anchor-name: --carousel;
+  margin-bottom: 50px;
 }
 
 .carousel li {
@@ -235,9 +237,32 @@ margin-bottom: 0px;}
   border-radius:12px;
   padding: 10px;
   flex: 0 0 30%;
-  scroll-snap-align: center;
+  scroll-snap-align: start;
   box-shadow: 5px 5px 5px;
 }
+
+/*inspiration for the scroll buttons is from https://freefrontend.com/css-carousels/*/
+.carousel::scroll-button(*) {
+  position: fixed;
+  position-anchor: --carousel;
+  top:anchor(bottom);
+  left: anchor(left);
+  width: 50px;
+  height: 50px;
+  border: none;
+  background: transparent;
+  color: var(--maincolour1);
+  font-family: "Material Symbols Outlined";
+  font-size: 3vw;  /*used google's material symbols guide (https://developers.google.com/fonts/docs/material_symbols/)*/
+}
+
+.carousel::scroll-button(*):hover{font-size:3.5vw}
+
+.carousel::scroll-button(left)  { content: "arrow_circle_left" / "Previous"; }
+.carousel::scroll-button(right) { content: "arrow_circle_right" / "Next"; margin-left: 60px; }
+
+.carousel::scroll-button(*):disabled { opacity: 0.4; cursor: not-allowed; }
+/*the right scroll button doesn't always disable*/
 
 #experience{
   background-image:var(--plaidbg);

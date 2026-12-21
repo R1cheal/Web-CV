@@ -44,7 +44,7 @@ document.querySelectorAll(".skill-badges").forEach(group => {
     });
 });
 
-//making the show more show less button
+//making the show more show less button (https://dev.to/justalever/how-to-code-a-show-more--show-less-toggle-with-javascript-3c7m)
 if (extras.length===0){
     if (moreBadges) moreBadges.remove(); //removing the "show more" in case there's no extra buttons
     } else if (moreBadges){
