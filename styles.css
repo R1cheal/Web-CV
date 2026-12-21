@@ -1,5 +1,6 @@
 header { display: contents; }
 
+/*Added all colours of the website as variables in the beginning itself so everything can be switched when the dark mode button is toggled. (Reference: https://dev.to/web_dev-usman/building-a-smooth-darklight-mode-switch-with-modern-css-features-3jlc)*/
 :root{
   --maincolour1:#343E40;
   --maincolour2:#F9F3D9;
@@ -28,31 +29,40 @@ header { display: contents; }
   --logo:url(images/lightlogo.png);
 }
 
+/*For margins, spacing, display and position the main reference used were:
+1. https://www.w3schools.com/htmlcss/htmlcss_box_model.asp
+2. https://css-tip.com/explore/alignment/
+3. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display
+4. https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+5. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position
+6. https://www.w3schools.com/cssref/css_units.php
+*/
+
 body {
   margin: 0px 0px;
   color:var(--maincolour1);
-  transition: background 0.3s, color 0.3s;
+  transition: background 0.3s, color 0.3s; /*for transition into dark/light mode*/
   font-family: "Piazzolla", serif;
 }
 
 nav {
-  display: flex;
-  align-items: center;
+  display: flex; /*used flex here since there were multiple items with different heights and widths like the toggle, the logo and the download button*/
+  align-items: center; /*so all items in the nav bar are vertically centered*/
   padding: 6px;
   background-color:var(--maincolour1);
   position: sticky;
-  top:0;
-  z-index:1;
+  top:0; /*so the nav bar starts directly at the top of the page*/
+  z-index:1; /*without this the nav bar was going behind content on the rest of the page while scrolling*/
   box-shadow: 0px 5px 20px;
 }
 
 nav > ul {
-  flex: 1;
-  justify-content: center;
+  flex: 1; /*using this sets flex-grow to 1, flex shrink to 1 and flex-basis to 0 so the rest of the space in the nav bar is equally divided amongst the rest of the items*/
+  justify-content: center; /*to horizontally center*/
 }
 
 .logo {
-  flex: 0 0 auto;  
+  flex: 0 0 auto;  /*to set the flex-basis to auto which means it'll take the width and height parameters as the default size*/
   width: 50px;          
   height: 50px;
   margin: 0;             
@@ -60,38 +70,37 @@ nav > ul {
 }
 
 nav ul {
-  display: flex;         
-  gap: 1.5rem;
+  display: flex; /*used another flex to flexibly divide the space inside the assigned ul space*/
+  gap: 1.5rem; /*used rem so it could specify the gap relative to the fontsize*/
   list-style: none;        
   margin: 0 0 0;      
   padding: 0;
 }
 
-nav ul li{display:block;
+nav ul li{display:block; /*used block here so that each li takes up the full available space*/
     padding: 14px 16px;
     border-style:hidden;
-    border-radius:6px;
+    border-radius:6px; /*wanted rounded edges throughout to make the webpage look softer and not very rigid*/
 }
 
-nav ul li:hover{background-color:var(--navhovercolour);}
+nav ul li:hover{background-color:var(--navhovercolour);} /*could've increased opacity on hover but wanted a specific colour*/
 
-nav ul li a{ color:var(--maincolour2);}
+nav ul li a{ color:var(--maincolour2);
+text-decoration: none;}
 
 nav>a, .toggle {
-    display:flex;
     align-items: center;
     justify-content:flex-end;
     gap:1rem;
 }
 
+/*referred https://codepen.io/oscarsaharoy/pen/ExwbygE for building the toggle*/
 #mode-toggle {
     border: 0.2rem solid var(--maincolour2);
     border-radius: calc( 2.5rem / 2 );
     width: 4.5rem;
     height: 2.5rem;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
+    appearance: none; /*to not display the checkbox*/
     transition: transform 0.07s;
     cursor: pointer;
 }
@@ -117,6 +126,7 @@ nav>a, .toggle {
     border-radius:20px;
     padding:9px 13px 9px 13px;
     justify-content:center;
+    text-decoration: none;
 }
 
 .button:hover {text-decoration: underline;}
@@ -128,19 +138,19 @@ section{
 }
 
 .skill-badges {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
+  position: relative; /*to position according to the boxes the badges are in*/
+  display: flex; /*since the different boxes the badges are in are of different sizes, flex made the most sense to use*/
+  flex-wrap: wrap; /*by default, in flex, all items end up on the same line but with wrap they move to the next line if needed*/
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.5rem; /*used rem so it could specify the gap relative to the fontsize*/
 }
 
 .more {
-  border: none;
+  border: none; 
   background: none;
-  padding: 0.25rem;
+  padding: 0.25rem; /*used rem so it could use the relative size of the font size to set its size*/
   color:var(--maincolour1);
-  cursor: pointer;
+  cursor: pointer; /*to change the reader's cursor from an arrow shape to a pointing hand shape (https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/cursor)*/
 }
 
 .more:hover { text-decoration: underline; }
@@ -151,12 +161,12 @@ section{
 }
 
 .skill-bubble {
-  position: absolute;
-  z-index: 5;
+  position: absolute; /*absolute position so the bubble doesn't mess the alignment and spacing of the rest of the box*/
+  z-index: 5; /*so the bubble shows over the rest of the content. the only place it doesn't work is in the beyond section since the box blocks it due to the rest of the settings.*/
   transform: translate(-50%, calc(-100% - 10px));
   background:var(--maincolour1);
   color:var(--maincolour2);
-  padding: 0.35rem 0.7rem;
+  padding: 0.35rem 0.7rem; /*Speech bubble design inspired by: https://projects.verou.me/bubbly/*/
   border-radius: 6px;
   font-weight: bold;
   white-space: nowrap;
@@ -173,25 +183,25 @@ section{
   border-top-color:var(--maincolour1);
 }
 
-.skill-bubble[hidden] { display: none; }
+.skill-bubble[hidden] { display: none; } /*hiding the bubble unless the badge is clicked*/
 
 #about{background-image:var(--skybg);
   background-size: cover;
   background-repeat: no-repeat;
   background-color: var(--sectioncolour1);
-  background-position: top;
+  background-position: top; /*if not, the clouds on the top part of the background would cut off*/
   color:var(--extra);
   padding:0px 0px;
-  display:grid;
+  display:grid; /*used grid since a specific, fixed structure was required*/
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 20px;
+  grid-template-rows: 1fr 1fr; 
+  gap: 20px; /*to make a 4X4 grid with a fixed gap*/
 }
 
 h1{align-self: end;
 margin:10px;
 font-family: "Homemade Apple", cursive;
-font-size: 5vw;}
+font-size: 5vw;} /*used vw to make the name stand out in size with respect to the reader's screen size*/
 
 #about>p{align-self: start;
 margin:10px;
@@ -210,22 +220,24 @@ margin-bottom: 0px;}
 
 #education{background-color:var(--sectioncolour2);}
 
+/*Referred to https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Overflow/Carousels and https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-x for setting up the carousel*/
+
 .carousel {
   min-width:0;
-  max-width:100%;
+  max-width:100%; /*so it utilises the whole space if it needs to*/
   height: 300px;
   margin: auto;
   padding: 20px;
-  display: flex;
+  display: flex; /*to allow flexible spacing*/
   gap: 30px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  scroll-snap-type: x proximity;
-  position:relative;
+  overflow-x:auto; /*to allow scroll since there is extra information horizontally that would typically overflow out of the section box */
+  overflow-y:hidden; /*cuts off or hides anything that overflows vertically*/
+  scroll-snap-type: x mandatory; /*snaps to an item in the carousel i.e., if scrolling is stopped when the reader is in between items, it snaps to the nearest item*/
+  position:relative; 
   scroll-behavior: smooth;
-  scrollbar-width: none;
-  anchor-name: --carousel;
-  margin-bottom: 50px;
+  scrollbar-width: none; /*so the scroll bar isn't visible*/
+  anchor-name: --carousel; /*added an anchor to position the scroll buttons*/
+  margin-bottom: 50px; /*space for the scroll buttons*/
 }
 
 .carousel li {
@@ -256,13 +268,13 @@ margin-bottom: 0px;}
   font-size: 3vw;  /*used google's material symbols guide (https://developers.google.com/fonts/docs/material_symbols/)*/
 }
 
+/*a pseudo-element (because it depends on another CSS element instead of existing independently) scroll-button is being used here (https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::scroll-button) scroll-button isn't supported on all browsers yet. for example, it doesn't show up in vscode's integrated browser but shows in google chrome or ecosia. this was used to avoid the use of JS to make scroll buttons interactive and keep the code simple.*/
 .carousel::scroll-button(*):hover{font-size:3.5vw}
 
 .carousel::scroll-button(left)  { content: "arrow_circle_left" / "Previous"; }
 .carousel::scroll-button(right) { content: "arrow_circle_right" / "Next"; margin-left: 60px; }
 
 .carousel::scroll-button(*):disabled { opacity: 0.4; cursor: not-allowed; }
-/*the right scroll button doesn't always disable*/
 
 #experience{
   background-image:var(--plaidbg);
@@ -277,7 +289,7 @@ margin-bottom: 0px;}
   list-style:none;
   padding-left:0;
   min-width: 0;
-  max-width: 100%;
+  max-width: 100%; /*without this the boxes overflowed out of the section area on the right*/
 }
 
 .box-holder li {
@@ -290,14 +302,14 @@ margin-bottom: 0px;}
   border-radius:12px;
   padding: 10px;
   margin: 15px 15px;
-  display: inline-block;
+  display: inline-block; /*so the element are in the same line unless a line break is required because of the size of the container*/
   box-shadow: 3px 3px 5px;
 }
 
 #beyond{background-color:var(--sectioncolour4);}
 
 .pin-holder {
-  columns:3 / auto;
+  columns:3 / auto; /*sets 3 columns with automatically decided heights*/
   column-gap: 10px;
   list-style:none;
   padding:5px;
@@ -313,10 +325,10 @@ margin-bottom: 0px;}
   border-radius:12px;
   padding: 0px;
   margin: 0px 0px 20px;
-  display: block;
+  display: block; /*so they stay in the same line*/
   width: 100%;  
   box-sizing: border-box;
-  break-inside: avoid;
+  break-inside: avoid; /*so the pins don't break if they overflow the column and instead move to the next column*/
   box-shadow: 3px 3px 5px;
 }
 
@@ -328,20 +340,22 @@ margin-bottom: 0px;}
   object-fit:cover;
   }
   
+ /*Referred https://stackoverflow.com/questions/36794634/how-to-create-a-css-translatey-on-hover-effect to create the peeking captions*/
+
 .pin-holder>li:hover .caption,
 .pin-holder>li:focus-within .caption {
   transform: translateY(0);
 }
   
 .caption {
-    position: absolute;
+    position: absolute; /*so the captions don't move elements on the rest of the page*/
     bottom: 0;
     left:0;
     width: 100%;
     max-height: 100%;
     overflow-y: auto;
     box-sizing:border-box;
-    --peek:5rem;
+    --peek:5rem; /*used a variable here so it can be used in JS to set the height of the peek by calculating the size of caption heading*/
     transform: translateY(calc(100% - var(--peek)));
     background:var(--maincolour2);
     padding: 1rem;
@@ -364,7 +378,7 @@ margin-bottom: 0px;}
 
 #contacts{
   background-color:var(--maincolour1);
-  display:grid;
+  display:grid; /*similar to the beginning of the page*/
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
   place-items: center;
@@ -387,6 +401,8 @@ margin-bottom: 0px;}
 
 #contacts .button:hover{text-decoration: none;}
 
+/*Styled the .fa social media symbols below according to https://www.w3schools.com/howto/howto_css_social_media_buttons.asp*/
+
 .fa {
   padding: 12px 0px 12px 0px;
   font-size: 30px;
@@ -402,6 +418,8 @@ margin-bottom: 0px;}
   color:var(--maincolour1);
   justify-self: end;
 }
+
+/* Referred https://www.w3schools.com/howto/howto_js_popup_form.asp for the contact form*/
 
 .form-button {
   justify-self: start;
@@ -437,6 +455,8 @@ margin-bottom: 0px;}
   background: var(--maincolour2);
   box-sizing: border-box;
 }
+
+/*included type for in-built validation*/
 
 .form-container input[type=text]:focus, .form-container input[type=email]:focus {
   outline: solid var(--maincolour1);
