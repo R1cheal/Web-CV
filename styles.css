@@ -48,7 +48,7 @@ body {
 nav {
   display: flex; /*used flex here since there were multiple items with different heights and widths like the toggle, the logo and the download button*/
   align-items: center; /*so all items in the nav bar are vertically centered*/
-  padding: 6px;
+  padding: 0.8rem;
   background-color:var(--maincolour1);
   position: sticky;
   top:0; /*so the nav bar starts directly at the top of the page*/
@@ -63,8 +63,8 @@ nav > ul {
 
 .logo {
   flex: 0 0 auto;  /*to set the flex-basis to auto which means it'll take the width and height parameters as the default size*/
-  width: 50px;          
-  height: 50px;
+  width: 3rem;          
+  height: 3rem;
   margin: 0;             
   background: var(--logo) no-repeat left center / contain;
 }
@@ -78,7 +78,7 @@ nav ul {
 }
 
 nav ul li{display:block; /*used block here so that each li takes up the full available space*/
-    padding: 14px 16px;
+    padding: 1rem 1.5rem;
     border-style:hidden;
     border-radius:6px; /*wanted rounded edges throughout to make the webpage look softer and not very rigid*/
 }
@@ -124,7 +124,7 @@ nav>a, .toggle {
     border-style:hidden;
     color:var(--maincolour1);
     border-radius:20px;
-    padding:9px 13px 9px 13px;
+    padding:0.8rem 1rem 0.8rem 1rem;
     justify-content:center;
     text-decoration: none;
 }
@@ -134,7 +134,7 @@ nav>a, .toggle {
 section{
   border-style:none;
   margin:0px 0px;
-  padding: 5px 5px 5px 5px;
+  padding: 1rem;
 }
 
 .skill-badges {
@@ -195,27 +195,28 @@ section{
   display:grid; /*used grid since a specific, fixed structure was required*/
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr; 
-  gap: 20px; /*to make a 4X4 grid with a fixed gap*/
+  gap: 2rem; /*to make a 4X4 grid with a gap*/
 }
 
 h1{align-self: end;
-margin:10px;
+margin:0.8rem;
 font-family: "Homemade Apple", cursive;
-font-size: 5vw;} /*used vw to make the name stand out in size with respect to the reader's screen size*/
+font-size: 4rem;} /*used vw to make the name stand out in size with respect to the reader's screen size*/
 
 #about>p{align-self: start;
-margin:10px;
+margin:0.8rem;
 font-size:large;}
 
 #about img{grid-row:1/span 2;
   justify-self: end;
-  height:550px;
-  width:400px;}
+  align-self: end; /*without this the image didn't touch the bottom of the section in different viewports*/
+  height:40rem;
+  width:28rem;}
 
 h2 {text-align:center;
 font-family: "New Tegomin", serif;
-font-size: 3.5vw;
-margin-top: 5px;
+font-size: 3rem;
+margin-top: 1rem;
 margin-bottom: 0px;}
 
 #education{background-color:var(--sectioncolour2);}
@@ -225,11 +226,11 @@ margin-bottom: 0px;}
 .carousel {
   min-width:0;
   max-width:100%; /*so it utilises the whole space if it needs to*/
-  height: 300px;
+  height: 20rem;
   margin: auto;
-  padding: 20px;
+  padding: 1.5rem;
   display: flex; /*to allow flexible spacing*/
-  gap: 30px;
+  gap: 2rem;
   overflow-x:auto; /*to allow scroll since there is extra information horizontally that would typically overflow out of the section box */
   overflow-y:hidden; /*cuts off or hides anything that overflows vertically*/
   scroll-snap-type: x mandatory; /*snaps to an item in the carousel i.e., if scrolling is stopped when the reader is in between items, it snaps to the nearest item*/
@@ -237,7 +238,7 @@ margin-bottom: 0px;}
   scroll-behavior: smooth;
   scrollbar-width: none; /*so the scroll bar isn't visible*/
   anchor-name: --carousel; /*added an anchor to position the scroll buttons*/
-  margin-bottom: 50px; /*space for the scroll buttons*/
+  margin-bottom: 3.4rem; /*space for the scroll buttons*/
 }
 
 .carousel li {
@@ -259,17 +260,20 @@ margin-bottom: 0px;}
   position-anchor: --carousel;
   top:anchor(bottom);
   left: anchor(left);
-  width: 50px;
-  height: 50px;
+  width: 4rem;
+  height: 4rem;
   border: none;
   background: transparent;
   color: var(--maincolour1);
   font-family: "Material Symbols Outlined";
-  font-size: 3vw;  /*used google's material symbols guide (https://developers.google.com/fonts/docs/material_symbols/)*/
+  font-size: 3rem;  /*used google's material symbols guide (https://developers.google.com/fonts/docs/material_symbols/)*/
 }
 
 /*a pseudo-element (because it depends on another CSS element instead of existing independently) scroll-button is being used here (https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::scroll-button) scroll-button isn't supported on all browsers yet. for example, it doesn't show up in vscode's integrated browser but shows in google chrome or ecosia. this was used to avoid the use of JS to make scroll buttons interactive and keep the code simple.*/
-.carousel::scroll-button(*):hover{font-size:3.5vw}
+
+@media (hover:hover){
+.carousel::scroll-button(*):hover{font-size:3.5rem;}
+} /*wrapped this in @media so that the buttons don't get stuck in a weird size if the viewport is touchscreen*/
 
 .carousel::scroll-button(left)  { content: "arrow_circle_left" / "Previous"; }
 .carousel::scroll-button(right) { content: "arrow_circle_right" / "Next"; margin-left: 60px; }
@@ -285,23 +289,23 @@ margin-bottom: 0px;}
 
 .box-holder {
   column-count:2;
-  column-gap: 50px;
+  column-gap: 2rem;
   list-style:none;
   padding-left:0;
   min-width: 0;
-  max-width: 100%; /*without this the boxes overflowed out of the section area on the right*/
+  max-width: 99%; /*without this the boxes overflowed out of the section area on the right*/
 }
 
 .box-holder li {
   width:90%;
-  height:280px;
+  height:18rem;
   background-color:var(--maincolour2);
   border-style:solid;
   border-color:var(--extra);
   border-width:7px;
   border-radius:12px;
-  padding: 10px;
-  margin: 15px 15px;
+  padding: 0.8rem;
+  margin: 1rem 1rem;
   display: inline-block; /*so the element are in the same line unless a line break is required because of the size of the container*/
   box-shadow: 3px 3px 5px;
 }
@@ -310,9 +314,9 @@ margin-bottom: 0px;}
 
 .pin-holder {
   columns:3 / auto; /*sets 3 columns with automatically decided heights*/
-  column-gap: 10px;
+  column-gap: 1rem;
   list-style:none;
-  padding:5px;
+  padding:0.5rem;
 }
 
 .pin-holder>li {
@@ -342,10 +346,14 @@ margin-bottom: 0px;}
   
  /*Referred https://stackoverflow.com/questions/36794634/how-to-create-a-css-translatey-on-hover-effect to create the peeking captions*/
 
-.pin-holder>li:hover .caption,
 .pin-holder>li:focus-within .caption {
   transform: translateY(0);
-}
+ } /*this will ensure that when someone taps on the caption on a touchscreen device, the rest of the caption pops up*/
+
+@media (hover:hover){
+  .pin-holder>li:hover .caption{
+  transform: translateY(0);
+}} /*wrapped in @media since this hover action will not work on a touchscreen device*/
   
 .caption {
     position: absolute; /*so the captions don't move elements on the rest of the page*/
@@ -360,14 +368,13 @@ margin-bottom: 0px;}
     background:var(--maincolour2);
     padding: 1rem;
     transition: transform 0.5s ease;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
   }
 
 .caption h4 {
   margin: 0 0 1rem;
-  font-size: 1rem;
-  letter-spacing: 2px;
   text-transform: uppercase;
-  font-weight: 700;
 }
 
 .caption>h5 {
@@ -382,17 +389,17 @@ margin-bottom: 0px;}
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
   place-items: center;
-  column-gap: 10px;
-  row-gap: 15px;
-  padding:25px 0px 20px;
+  column-gap: 1rem;
+  row-gap: 1.5rem;
+  padding:2.5rem 0rem 2rem;
 }
 
 #contacts h2{
   text-transform: uppercase;
   grid-column:1/span 2;
   justify-self: center;
-  align-content: end;
-  font-size: 25px;
+  align-content: center;
+  font-size: 2rem;
   margin-top: 0;
   display: inline-block; 
   text-align: center;
@@ -404,9 +411,9 @@ margin-bottom: 0px;}
 /*Styled the .fa social media symbols below according to https://www.w3schools.com/howto/howto_css_social_media_buttons.asp*/
 
 .fa {
-  padding: 12px 0px 12px 0px;
-  font-size: 30px;
-  width: 50px;
+  padding: 1.2rem 0rem 1.2rem 0rem;
+  font-size: 5rem;
+  width: 5rem;
   text-align: center;
   text-decoration: none;
   border-radius: 10px;
@@ -426,14 +433,13 @@ margin-bottom: 0px;}
   background-color: var(--maincolour2);
   color: var(--maincolour1);
   cursor: pointer;
-  z-index: 10;
 }
 
 .form {
   display: none;
   position: fixed;
-  bottom: 0;
-  right: 15px;
+  bottom: 2rem;
+  right: 3rem;
   border: 3px solid var(--maincolour1);
   border-radius: 12px;
   box-shadow: 0px 5px 12px;
@@ -441,8 +447,8 @@ margin-bottom: 0px;}
 }
 
 .form-container {
-  max-width: 300px;
-  padding: 10px;
+  max-width: 22rem;
+  padding: 1rem;
   background-color: var(--maincolour2);
   border-radius: 12px;
 }
@@ -465,14 +471,85 @@ margin-bottom: 0px;}
 .form-container .btn {
   background-color:var(--sectioncolour2);
   color:var(--maincolour1);
-  padding: 16px 20px;
+  padding: 1.2rem 2rem;
   border: none;
   cursor: pointer;
   width: 100%;
-  margin-bottom:10px;
+  margin-bottom:1rem;
   opacity: 0.8;
 }
 
 .form-container .btn:hover, .form-button:hover {
   opacity: 1;
+}
+
+/*For responsiveness: https://www.w3schools.com/css/css_rwd_mediaqueries.asp*/
+/* before the following @media statements, changed all px to rem above and readjusted all sizes to improve responsiveness*/
+
+/*for landscape tablets*/
+@media (max-width:1024px) {
+  h1{line-height: 5rem;} /*name overflows*/
+  .box-holder{max-width:97%;} /*boxes overflow*/
+  .caption{padding:1.2rem;} /*the peek moves up if the padding isn't reduced*/
+}
+
+/*for portrait tablets*/
+@media (max-width:820px) {
+  .carousel li {flex: 0 0 45%;} /*text overflows*/
+  .box-holder{max-width:95%;}
+  .box-holder li{height: 20rem;} /*text overflows*/
+  .caption{padding-top: 0.9rem;} 
+}
+
+/*for phones*/
+@media (max-width:600px) {
+  /*a full nav bar takes up too much space on a phone screen so replacing it with a dropdown menu using references:
+  1. https://www.w3schools.com/css/css_dropdowns.asp
+  2. https://www.w3schools.com/howto/howto_js_topnav_responsive.asp */
+  .dropdown{margin: none;
+    padding: 0.5rem;
+    border: none;
+    background-color: var(--maincolour1);}
+  .dropdown::before{font-family:"Material Symbols Outlined";
+    font-size:2rem;
+    content: "menu";
+    color: var(--maincolour2);
+    background: var(--maincolour1);}
+  .dropdown:hover, .dropdown:focus{background-color: var(--navhovercolour);}
+  nav>ul{display:none;
+    position:absolute;
+    top:100%;
+    z-index:11;
+    background-color: var(--maincolour1);
+    min-width: 20rem;
+    box-shadow: 0px 5px 20px;}
+  nav ul li{
+    color:var(--maincolour2);
+    display: block;
+  }
+  nav :focus-within>ul{display: block;}
+  .toggle {margin-left: auto;}
+  #about{grid-template-columns: 1fr;
+    grid-template-rows: auto;} /*reduced the number of columns to make the content fit the screen*/
+  h1{order:1; /*used order to change the display order of the content*/
+    grid-column:1; 
+    grid-row:auto;
+    text-align: center;} 
+  #about>p{order:2; 
+    grid-column:1; 
+    grid-row:auto;
+    text-align: center;}
+  #about>img{order:3; 
+    grid-column:1; 
+    grid-row:auto;
+    height:30rem;
+    width: 21rem;
+    justify-self: center;}
+  .carousel li{flex: 0 0 95%;}
+  #experience {padding-left: 0px;}
+  .box-holder{column-count: 1;
+    max-width:93%;}
+  .box-holder li {height: 21rem;}
+  .pin-holder{columns:2 / auto;} /*3 columns makes the page look very cluttered*/
+  .caption{padding:1rem;}
 }

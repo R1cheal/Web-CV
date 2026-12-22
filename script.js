@@ -70,7 +70,7 @@ document.addEventListener("keydown", e => {
 document.querySelectorAll(".pin-holder .caption").forEach(caption => {
   const h = caption.querySelector("h4");
   const style = getComputedStyle(caption);
-  const peek = h.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+  const peek = h.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.marginBottom);
   caption.style.setProperty("--peek", peek + "px");
 });
 
@@ -81,3 +81,7 @@ function openForm() {
 function closeForm() {
   document.getElementById("contactForm").style.display = "none";
 }
+
+//if someone prefers dark mode, the toggle checks and hence dark mode is applied
+const toggle = document.getElementById("mode-toggle");
+toggle.checked = window.matchMedia("(prefers-color-scheme: dark)").matches;

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" name="viewport">
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1">
     <title>Richeal Web CV</title>
     <link rel="stylesheet" href="styles.css"> <!--main stylesheet-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> <!--stylesheet for app icons-->
@@ -14,6 +14,7 @@
   <header>
     <nav> <!--nav used instead of div so screen readers can easily identify the navigation bar-->
       <div class="logo"></div> <!--Used the empty div to input the image in CSS so that the image could be changed when the website is switched to dark mode-->
+      <button type="button" class="dropdown"></button> <!--when the screen is smaller, this will be used to add an icon to make the following ul into a dropdown menu-->
       <ul> <!--ul used because all items are at the same level-->
         <li><a href="#education">Education</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -197,7 +198,7 @@
     <section id="beyond">
       <h2>BEYOND</h2>
       <ul class="pin-holder">
-      <li>
+      <li tabindex="0"> <!--added tabindex for these popup captions to be reachable by tab and also pop up when tapped on a touchscreen device-->
         <img 
           src="images/richeal1.png"
           alt="Richeal written in a cursive font"
@@ -214,7 +215,7 @@
         </div>
         </div>
       </li>
-      <li>
+      <li tabindex="0">
         <img 
           src="images/richeal1.png"
           alt="Richeal written in a cursive font"
@@ -232,7 +233,7 @@
         </div>
         </div>
       </li>
-      <li>
+      <li tabindex="0">
         <img 
           src="images/treasurer.jpeg"
           alt="Department of Mathematics post announcing the treasurer for the academic year."
@@ -251,7 +252,7 @@
         </div>
         </div>
       </li>
-      <li>
+      <li tabindex="0">
         <img 
           src="images/richeal1.png"
           alt="Richeal written in a cursive font"
@@ -271,7 +272,7 @@
         </div>
         </div>
       </li>
-      <li>
+      <li tabindex="0">
         <img 
           src="images/richeal1.png"
           alt="Richeal written in a cursive font"
@@ -286,7 +287,7 @@
         </ul>
         </div>
       </li>
-      <li>
+      <li tabindex="0">
         <img 
           src="images/reading.jpeg"
           alt="Richeal in front of a bookshelf with a book."
@@ -304,7 +305,7 @@
         </div>
         </div>
       </li>
-      <li>
+      <li tabindex="0">
         <img 
           src="images/richeal1.png"
           alt="Richeal written in a cursive font"
@@ -322,7 +323,7 @@
         </div>
         </div>
       </li>
-      <li>
+      <li tabindex="0">
         <img 
           src="images/richeal1.png"
           alt="Richeal written in a cursive font"
@@ -337,7 +338,7 @@
         </div>
         </div>
       </li>
-      <li>
+      <li tabindex="0">
         <img 
           src="images/singing.jpeg"
           alt="Richeal singing."
