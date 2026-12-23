@@ -94,6 +94,8 @@ nav>a, .toggle {
     gap:1rem;
 }
 
+.dropdown{display: none;}/*to not show the empty div in the nav bar*/
+
 /*referred https://codepen.io/oscarsaharoy/pen/ExwbygE for building the toggle*/
 #mode-toggle {
     border: 0.2rem solid var(--maincolour2);
@@ -143,6 +145,21 @@ section{
   flex-wrap: wrap; /*by default, in flex, all items end up on the same line but with wrap they move to the next line if needed*/
   align-items: center;
   gap: 0.5rem; /*used rem so it could specify the gap relative to the fontsize*/
+}
+
+.badge{
+  border:none;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.badge>img{
+  height:2.5em; 
+  width: 2.5em;
+  border-radius: 50%;
+  outline: 1px solid var(--maincolour1);
+  clip-path: none; /*to make sure the border sits in a circular path*/
 }
 
 .more {
@@ -343,6 +360,12 @@ margin-bottom: 0px;}
   min-height:14rem;
   object-fit:cover;
   }
+
+.pin-holder .badge>img{
+  height:2.5em; 
+  width: 2.5em;
+  min-height: 0;
+  object-fit: contain;} /*the rule above was making the badges really big. the above rule wasn't written with > because it made the image sizes splay */
   
  /*Referred https://stackoverflow.com/questions/36794634/how-to-create-a-css-translatey-on-hover-effect to create the peeking captions*/
 
@@ -506,7 +529,8 @@ margin-bottom: 0px;}
   /*a full nav bar takes up too much space on a phone screen so replacing it with a dropdown menu using references:
   1. https://www.w3schools.com/css/css_dropdowns.asp
   2. https://www.w3schools.com/howto/howto_js_topnav_responsive.asp */
-  .dropdown{margin: none;
+  .dropdown{display: inline-block;
+    margin: 0;
     padding: 0.5rem;
     border: none;
     background-color: var(--maincolour1);}
@@ -527,7 +551,7 @@ margin-bottom: 0px;}
     color:var(--maincolour2);
     display: block;
   }
-  nav :focus-within>ul{display: block;}
+  nav:focus-within>ul{display: block;}
   .toggle {margin-left: auto;}
   #about{grid-template-columns: 1fr;
     grid-template-rows: auto;} /*reduced the number of columns to make the content fit the screen*/
